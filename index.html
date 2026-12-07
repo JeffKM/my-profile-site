@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>이경민 · 백엔드 개발자</title>
+  <title>이경민, 백엔드 개발자</title>
   <meta name="description" content="백엔드 개발자 이경민의 작업 목록. 모의투자 대회 서버를 운영 서버에서 재고 고친 기록과 그 밖의 프로젝트.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
     <main>
       <section class="lede">
         <h1>측정한 근거로 원인을 찾고, 고친 뒤 다시 확인합니다.</h1>
-        <p>Spring Boot·JPA·PostgreSQL을 주력으로 하는 백엔드 개발자입니다. 백엔드 인턴으로 실제 운영 서비스의 API를 만들었고, 4인 캡스톤 Ember Sentinel에서 팀장을 맡았습니다. 대표적으로 모의투자 대회 서버를 혼자 만들어 AWS에 배포하고, 부하로 드러난 문제 11개를 커넥션 풀·톰캣 스레드·JVM 힙·커널 설정까지 측정해 고쳤습니다.</p>
+        <p>Spring Boot, JPA, PostgreSQL을 주력으로 하는 백엔드 개발자입니다. 백엔드 인턴으로 실제 운영 서비스의 API를 만들었고, 4인 캡스톤 Ember Sentinel에서 팀장을 맡았습니다. 대표적으로 모의투자 대회 서버를 혼자 만들어 AWS에 배포하고, 부하로 드러난 문제 11개를 커넥션 풀, 톰캣 스레드, JVM 힙, 커널 설정까지 측정해 고쳤습니다.</p>
         <p>아래는 지금까지 만든 것과 실제로 쓰이고 있는 것의 목록입니다.</p>
       </section>
 
@@ -32,16 +32,17 @@
         <h2 id="g-feature">대표 프로젝트</h2>
         <ul class="rows">
           <li class="row feature">
-            <div class="what"><a href="projects/mock-invest-league.html">모의투자 대회 서버</a><small>1명 · Spring Boot API</small></div>
+            <div class="what"><a href="projects/mock-invest-league.html">모의투자 대회 서버</a><small>1명, Spring Boot API</small></div>
             <div class="desc">
-              여러 모의투자 대회를 동시에 운영하는 API 서버. 앞서 Next.js·Supabase로 배포했던 모의 주식거래 서비스를, 테스트와 부하로 검증할 수 있게 Spring Boot 서버로 새로 설계했습니다. 동시 주문의 갱신 손실을 테스트로 재현해 락 방식 3가지를 비교했고, AWS(EC2 + RDS)에 올린 뒤 문제 상황 11개를 부하로 재현해 하나씩 고쳤습니다.
+              여러 모의투자 대회를 동시에 운영하는 API 서버. 앞서 Next.js와 Supabase로 배포했던 모의 주식거래 서비스를, 테스트와 부하로 검증할 수 있게 Spring Boot 서버로 새로 설계했습니다. 동시 주문의 갱신 손실을 테스트로 재현해 락 방식 3가지를 비교했고, AWS(EC2 + RDS)에 올린 뒤 문제 상황 11개를 부하로 재현해 하나씩 고쳤습니다. 짧게 묻고 답하는 본 API는 Tomcat에 두고, 연결을 오래 쥐는 시세 푸시는 Netty 서버로 따로 띄웠습니다.
               <ul class="results">
                 <li>동시 매수 100건에서 현금 <span class="num">7,597,800</span>원 오차를 재현하고 비관적 락으로 정합성 위반 0</li>
                 <li>12배 부하에서 2초 안 성공 <span class="num">45%</span> → 즉시 거절(503)로 정점 2초 안 성공 <span class="num">1.9</span>배</li>
                 <li>17~27초 전체 멈춤의 원인을 잠금 경합이 아니라 스왑된 힙의 GC로 찾아 <span class="num">7.5 → 0.31</span>초</li>
-                <li>테스트 <span class="num">190</span>개, 라인 커버리지 <span class="num">92.8%</span></li>
+                <li>시세 푸시 3,000 연결에서 연결당 힙 Tomcat <span class="num">100~106KB</span> → Netty <span class="num">12.6~13.2KB</span></li>
+                <li>테스트 <span class="num">209</span>개 통과, 명령어 커버리지 <span class="num">92%</span>, 브랜치 <span class="num">80%</span></li>
               </ul>
-              <a class="more" href="projects/mock-invest-league.html">사례 12개 자세히 보기</a>
+              <a class="more" href="projects/mock-invest-league.html">사례 자세히 보기</a>
             </div>
             <div class="when">2026.11</div>
           </li>
@@ -52,13 +53,13 @@
         <h2 id="g-proj">프로젝트</h2>
         <ul class="rows">
           <li class="row">
-            <div class="what"><a href="https://github.com/JeffKM/ember-sentinel-application">Ember Sentinel</a><small>4명 · 팀장 · 캡스톤</small></div>
-            <div class="desc">엣지 AI 화재 감지, 실시간 CCTV 스트리밍, 푸시 알림을 묶은 화재 대응 솔루션. 프로젝트가 끝난 뒤 Spring Boot 서버에 API Key 인증·요청 제한·Refresh Token 회전과 테스트 <span class="num">143</span>개(커버리지 <span class="num">78.7%</span>)·CI/CD를 더했습니다. 팀장으로 API·이벤트 형식을 먼저 합의하고, 연동이 깨진 뒤 "인터페이스 변경은 먼저 공유" 규칙을 만들었습니다. 모바일 앱은 전담했고, 서버 핵심 도메인은 팀원이 맡았습니다.</div>
+            <div class="what"><a href="https://github.com/JeffKM/ember-sentinel-application">Ember Sentinel</a><small>4명, 캡스톤 팀장</small></div>
+            <div class="desc">엣지 AI 화재 감지, 실시간 CCTV 스트리밍, 푸시 알림을 묶은 화재 대응 솔루션. 프로젝트가 끝난 뒤 Spring Boot 서버에 API Key 인증, 요청 제한, 리프레시 토큰 교체, 테스트 <span class="num">143</span>개(커버리지 <span class="num">78.7%</span>), CI/CD를 더했습니다. 팀장으로 API와 이벤트 형식을 먼저 합의하고, 연동이 깨진 뒤 "인터페이스 변경은 먼저 공유" 규칙을 만들었습니다. 모바일 앱은 전담했고, 서버 핵심 도메인은 팀원이 맡았습니다.</div>
             <div class="when">2025.09 – 12<br>고도화 2026.05 – 06</div>
           </li>
           <li class="row">
-            <div class="what">LLM Wiki<small>1명 · AI 데이터 파이프라인</small></div>
-            <div class="desc">유튜브·PDF·강의 대본을 근거가 남는 지식 위키 <span class="num">1,191</span>쪽으로 만드는 개인 데이터 파이프라인. SQLite FTS5와 벡터 검색을 RRF로 묶어 답마다 쪽 번호·타임스탬프 근거를 돌려주고, 원본은 SHA-256으로 불변 보관하며, LLM 요약은 JSON으로만 받아 페이지를 결정적으로 다시 만듭니다. 원문 저작권 때문에 비공개입니다.</div>
+            <div class="what">LLM Wiki<small>1명, AI 데이터 파이프라인</small></div>
+            <div class="desc">유튜브, PDF, 강의 대본을 근거가 남는 지식 위키 <span class="num">1,280</span>쪽으로 만드는 개인 데이터 파이프라인. SQLite FTS5와 벡터 검색을 RRF로 묶어 답마다 쪽 번호와 영상 시각을 근거로 돌려주고, 원본은 SHA-256으로 불변 보관하며, LLM 요약은 JSON으로만 받아 페이지를 결정적으로 다시 만듭니다. 원문 저작권 때문에 비공개입니다.</div>
             <div class="when">2026.08 –</div>
           </li>
         </ul>
@@ -86,12 +87,12 @@
       </section>
 
       <section class="group" aria-labelledby="g-exp">
-        <h2 id="g-exp">경력 · 학력</h2>
+        <h2 id="g-exp">경력과 학력</h2>
         <ul class="rows">
           <li class="row">
-            <div class="what">아티웰스<small>백엔드 인턴 · 부동산 IT</small></div>
-            <div class="desc">건물 공시지가·세금 보고서 API와 공공데이터 수집·정제 API를 만들고, 정제 결과를 MySQL에 갱신하는 일을 맡았습니다(실제 운영 서비스). 운영 로그로 API 문제를 찾아 고쳤고, 문서 없이 넘겨받은 크롤링 셸 스크립트를 추적해 실행 절차를 문서로 남겼습니다.</div>
-            <div class="when">2019 · 약 1년</div>
+            <div class="what">아티웰스<small>부동산 IT, 백엔드 인턴</small></div>
+            <div class="desc">건물 공시지가와 세금 보고서 API, 공공데이터를 모아 정제하는 API를 만들고, 정제 결과를 MySQL에 갱신하는 일을 맡았습니다(실제 운영 서비스). 운영 로그로 API 문제를 찾아 고쳤고, 문서 없이 넘겨받은 크롤링 셸 스크립트를 추적해 실행 절차를 문서로 남겼습니다.</div>
+            <div class="when">2019.01 – 12</div>
           </li>
           <li class="row">
             <div class="what">인하대학교<small>컴퓨터공학과</small></div>
@@ -105,9 +106,9 @@
         <h2 id="g-skill">기술</h2>
         <dl class="skills">
           <dt>주력</dt>
-          <dd>Java · Spring Boot · JPA · PostgreSQL</dd>
+          <dd>Java, Spring Boot, JPA, PostgreSQL</dd>
           <dt>사용 경험</dt>
-          <dd>Testcontainers · Flyway · k6 · Prometheus · Grafana · Docker · GitHub Actions · AWS(EC2, RDS, CloudWatch) · Redis · Python · TypeScript</dd>
+          <dd>Testcontainers, Flyway, k6, Prometheus, Grafana, Docker, GitHub Actions, AWS EC2와 RDS, Redis, Spring WebFlux, Python, TypeScript</dd>
         </dl>
       </section>
     </main>
