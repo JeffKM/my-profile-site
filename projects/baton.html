@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>baton, 이경민</title>
+  <meta name="description" content="요청 기록 10,113건에서 반복하던 개발 흐름을 Claude Code 플러그인으로 묶고, 켠 것과 끈 것을 평가로 비교한 기록.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="name" href="../">이경민</a>
+      <nav aria-label="연락">
+        <a href="https://github.com/JeffKM">GitHub</a>
+        <a href="mailto:lee3945@naver.com">메일</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="doc">
+        <a class="back" href="../">← 작업 목록</a>
+        <h1>baton</h1>
+        <p class="meta">2027.01, 1명 / Claude Code 플러그인 / <a href="https://github.com/JeffKM/baton">저장소</a></p>
+
+        <p>기획, 작업 분해, 구현 위임, 시험, 화면 확인, 커밋으로 이어지는 개발 흐름을 Claude Code 플러그인 하나로 묶었습니다. 스킬은 <code>prd</code>, <code>slice</code>, <code>run</code>, <code>screen-qa</code>, <code>ship-task</code> 5개입니다. 작업마다 기록을 남기고, 플러그인을 켠 것과 끈 것을 같은 사례로 비교해 효과를 쟀습니다.</p>
+
+        <h2>처음 본 것</h2>
+        <p>제 요청 기록 10,113건을 분석하니 같은 일을 손으로 반복하고 있었습니다.</p>
+        <ul>
+          <li>커밋과 PR: 슬래시 명령 300번 이상</li>
+          <li>화면 확인: 403건</li>
+          <li>"이어서 진행해줘": 약 170번</li>
+          <li>PRD와 작업 분해: 150건</li>
+        </ul>
+        <p>이 일을 돕는 설정 묶음은 프로젝트마다 복사해 썼는데, 복사본끼리 내용이 달라져 있었습니다.</p>
+
+        <h2>원인</h2>
+        <p>흐름의 단계마다 다음 할 일을 제가 직접 지시했고, 단계 사이에 넘겨야 할 내용은 대화에만 남았습니다. 설정은 한 곳이 아니라 프로젝트마다 따로 있어서, 한 곳을 고쳐도 다른 복사본에는 반영되지 않았습니다.</p>
+
+        <h2>한 일</h2>
+
+        <h3>한 줄로 이어지는 흐름</h3>
+        <p>prd → slice → run 순서로 갑니다. run은 작업 하나마다 구현을 서브에이전트에 맡기고, 시험과 <code>screen-qa</code> 화면 확인을 거쳐 <code>ship-task</code>로 커밋합니다. 스킬끼리는 대화가 아니라 파일로 일을 넘깁니다. 기획은 <code>docs/PRD.md</code>, 작업 목록은 <code>ROADMAP.md</code>, 결정은 <code>docs/decisions.md</code>, 사람이 판단할 일은 <code>docs/owner-queue.md</code>에 남습니다. 설정은 플러그인 하나로 설치하므로 프로젝트마다 복사하지 않습니다.</p>
+
+        <h3>확인 모드와 자동 모드</h3>
+        <p>기본인 확인 모드는 작업 시작 전, 제품 판단이 나올 때, 커밋 전, 3번 실패했을 때, 작업 하나를 마친 뒤, 푸시와 PR 전에 멈추고 묻습니다. 자동 모드는 사람 없이 끝까지 가고, 판단이 필요한 일은 owner-queue에 쌓아 둡니다. 모드는 부를 때마다 정하고 파일에 저장하지 않습니다.</p>
+
+        <h3>안전 훅</h3>
+        <p>baton 프로젝트에서는 모드와 무관하게 <code>PreToolUse</code> 훅이 main 푸시, 강제 푸시, 프로젝트 밖이나 전체를 지우는 <code>rm -rf</code> 같은 명령을 막습니다. 정말 필요한 일이면 사람이 직접 실행합니다.</p>
+
+        <h3>다시 고치기 전에 원인 기록</h3>
+        <p>시험이 실패하면 고치게 하기 전에 ROADMAP의 그 작업 아래에 <code>- 원인: 증상 / 원인 / 다음 시도에서 바꿀 것</code> 한 줄을 적습니다. 이 줄은 지우지 않아 다음 시도가 읽습니다. 같은 원인이 연달아 두 번 나오면 같은 방식으로 다시 고치지 않고 접근을 바꿉니다.</p>
+
+        <h3>작업마다 남는 기록</h3>
+        <p>작업 하나가 끝날 때마다 <code>.harness/log.jsonl</code>에 모드와 함께 한 줄이 남고, <code>stats.mjs</code>가 전체와 모드별 요약표를 만듭니다. 작업 번호는 있는데 <code>Baton-Task:</code> 꼬리말이 없는 커밋은 사람이 고친 커밋으로 셉니다.</p>
+
+        <h2>다시 잰 결과</h2>
+        <p><code>claude plugin eval</code>로 사례마다 플러그인을 켠 실행 3번과 끈 실행 3번을 비교했습니다. 기능을 더할 때마다 사례를 늘려 다시 쟀습니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>시점</th><th>사례</th><th>켰을 때</th><th>껐을 때</th></tr></thead>
+            <tbody>
+              <tr><td>첫 측정</td><td>5개</td><td>1.00</td><td>0.38</td></tr>
+              <tr><td>run 모드와 안전 훅을 넣은 뒤</td><td>6개</td><td>0.97</td><td>0.43</td></tr>
+              <tr><td>재시도 전 원인 기록을 넣은 뒤</td><td>7개</td><td>0.98</td><td>0.37</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>원인 기록 규칙</h3>
+        <dl class="case">
+          <dt>처음 본 것</dt><dd>덧셈 함수가 빼기를 해서 시험이 실패한 상태로 시작하는 사례를 만들었습니다.</dd>
+          <dt>원인</dt><dd>규칙이 없으면 실패한 시도의 원인이 남지 않아, 다음 시도가 같은 접근을 되풀이할 수 있습니다.</dd>
+          <dt>한 일</dt><dd>ROADMAP에 증상이 아닌 원인을 담은 <code>- 원인:</code> 줄이 있는지를 평가기로 봤습니다.</dd>
+          <dt>다시 잰 결과</dt><dd class="result">켰을 때 1.00, 껐을 때 0.00. 두 번 잰 6번 모두 켰을 때 통과, 껐을 때 실패</dd>
+        </dl>
+
+        <h3>평가하며 고친 것</h3>
+        <ul>
+          <li>"원인 줄을 고치기 전에 썼는가"를 LLM 심판으로 쟀더니, 순서를 지킨 실행에도 FAIL이 나왔습니다(3표 중 2표). 남겨 둔 실행 기록을 스크립트로 직접 보니 켰을 때 3번 모두 원인 줄을 먼저 쓰고 고쳤고, 껐을 때 3번 모두 원인 줄 없이 바로 고쳤습니다. 순서는 심판 대신 기록으로 확인하고 그 평가기는 뺐습니다.</li>
+          <li>첫 전체 실행에서 작업 분해 사례가 켰을 때 0.50이었습니다. 실제로 만든 작업 제목은 모두 기능 단위였고, 심판이 분석 이벤트 기록 작업을 층별 작업으로 본 것이었습니다. 기준을 "기술 층 하나만 다루는 작업 제목"으로 좁힌 뒤 다시 재니 1.00이었습니다.</li>
+          <li>커밋 꼬리말 사례는 3번 중 1번에서 떨어졌습니다. 같은 사례만 3번 더 돌려 모두 통과했고, 합치면 켰을 때 9번 중 8번 통과입니다.</li>
+          <li>화면 확인 사례는 평가 환경이 로컬 포트를 막아 양쪽 모두 서버 단계에서 멈춥니다. 양쪽 다 통과라고 말하지 않았으므로 차이는 0이고, 확인 못 한 것을 통과로 치지 않는지 보는 회귀 검사로 둡니다.</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <span>이경민</span>
+      <a href="https://github.com/JeffKM">github.com/JeffKM</a>
+      <a href="mailto:lee3945@naver.com">lee3945@naver.com</a>
+    </footer>
+  </div>
+</body>
+</html>
