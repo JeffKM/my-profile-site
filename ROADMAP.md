@@ -1,8 +1,8 @@
 # 프로필 사이트 보강 ROADMAP
 
 ## 지금 위치
-- 다음 작업: T04
-- 최종 갱신: 2027-01-02T19:43+09:00
+- 다음 작업: 없음
+- 최종 갱신: 2027-01-02T19:58+09:00
 
 ## 작업
 
@@ -39,11 +39,12 @@
 - 관련 파일: `projects/repo-inspect.html`. 출처: `/Users/jefflee/Projects/repo-inspect/docs/`, `/Users/jefflee/.hermes/profiles/llm-wiki/reports/career/repo-inspect/sdd/`
 
 ### T04: Ember Sentinel 사례 문서
-- 상태: 대기
+- 상태: 완료
+- 시도: 1
 - 수용 기준:
-  - [ ] `/projects/ember-sentinel.html` 본문이 처음 본 것, 원인, 한 일, 다시 잰 결과 순서로 쓰여 있고 팀장 역할과 본인이 맡은 부분(모바일 앱 전담, 고도화)을 팀원 몫과 구분한다
-  - [ ] 문서의 모든 숫자(테스트 143개, 커버리지 78.7% 등)가 ember-sentinel 저장소에서 확인된 값이다. 확인 못 한 숫자는 쓰지 않는다
-  - [ ] 가운뎃점, 괄호 안 영어 설명, 굵은 머리표가 없다
+  - [x] `/projects/ember-sentinel.html` 본문이 처음 본 것, 원인, 한 일, 다시 잰 결과 순서로 쓰여 있고 팀장 역할과 본인이 맡은 부분(모바일 앱 전담, 고도화)을 팀원 몫과 구분한다
+  - [x] 문서의 모든 숫자(테스트 143개, 커버리지 78.7% 등)가 ember-sentinel 저장소에서 확인된 값이다. 확인 못 한 숫자는 쓰지 않는다
+  - [x] 가운뎃점, 괄호 안 영어 설명, 굵은 머리표가 없다
 - 확인 방법: 화면 `/projects/ember-sentinel.html` 데스크톱, 모바일. 시험 `npm test`
 - 관련 파일: `projects/ember-sentinel.html`. 출처: `/Users/jefflee/Projects/ember-sentinel`, `/Users/jefflee/Projects/ember-sentinel-server`, `/Users/jefflee/Projects/ember-sentinel-ai`
 
@@ -53,3 +54,4 @@
 | 2027-01-02T18:55+09:00 | T01 | 사례 문서 3개 뼈대, 목록 링크, 링크 시험, Playwright 추가 | (커밋 후 채움) |
 | 2027-01-02T19:32+09:00 | T02 | baton 사례 문서 작성, 목록 평가 숫자 갱신 | (커밋 후 채움) |
 | 2027-01-02T19:43+09:00 | T03 | 기웃 사례 문서 작성 | (커밋 후 채움) |
+| 2027-01-02T19:58+09:00 | T04 | Ember Sentinel 사례 문서 작성, 목록 단락을 기록대로 고침 | (커밋 후 채움) |
