@@ -1,8 +1,8 @@
 # 프로필 사이트 보강 ROADMAP
 
 ## 지금 위치
-- 다음 작업: T02
-- 최종 갱신: 2027-01-02T18:55+09:00
+- 다음 작업: T03
+- 최종 갱신: 2027-01-02T19:32+09:00
 
 ## 작업
 
@@ -18,12 +18,13 @@
 - 관련 파일: `index.html`, 새로 만듦: `projects/baton.html`, `projects/repo-inspect.html`, `projects/ember-sentinel.html`, `package.json`, `test/links.test.mjs`, `.gitignore`
 
 ### T02: baton 사례 문서와 목록 숫자 갱신
-- 상태: 대기
+- 상태: 완료
+- 시도: 1
 - 수용 기준:
-  - [ ] 작업 목록의 baton 단락이 7개 사례, 켰을 때 0.98, 껐을 때 0.37로 나오고 안전 훅과 재시도 전 원인 기록을 언급한다
-  - [ ] `/projects/baton.html` 본문이 처음 본 것(요청 기록 10,113건 분석), 원인, 한 일, 다시 잰 결과(평가 점수) 순서로 쓰여 있다
-  - [ ] 문서의 모든 숫자가 baton 저장소 `evals/RESULTS.md`, `README.md`의 값과 같다
-  - [ ] 가운뎃점, 괄호 안 영어 설명, 굵은 머리표가 없다
+  - [x] 작업 목록의 baton 단락이 7개 사례, 켰을 때 0.98, 껐을 때 0.37로 나오고 안전 훅과 재시도 전 원인 기록을 언급한다
+  - [x] `/projects/baton.html` 본문이 처음 본 것(요청 기록 10,113건 분석), 원인, 한 일, 다시 잰 결과(평가 점수) 순서로 쓰여 있다
+  - [x] 문서의 모든 숫자가 baton 저장소 `evals/RESULTS.md`, `README.md`의 값과 같다
+  - [x] 가운뎃점, 괄호 안 영어 설명, 굵은 머리표가 없다
 - 확인 방법: 화면 `/`, `/projects/baton.html` 데스크톱, 모바일. 시험 `npm test`
 - 관련 파일: `index.html`, `projects/baton.html`. 출처: `/Users/jefflee/workspace/baton/evals/RESULTS.md`, `/Users/jefflee/workspace/baton/README.md`
 
@@ -49,3 +50,4 @@
 | 날짜 시각(KST) | 작업 | 내용 | 커밋 |
 |---|---|---|---|
 | 2027-01-02T18:55+09:00 | T01 | 사례 문서 3개 뼈대, 목록 링크, 링크 시험, Playwright 추가 | (커밋 후 채움) |
+| 2027-01-02T19:32+09:00 | T02 | baton 사례 문서 작성, 목록 평가 숫자 갱신 | (커밋 후 채움) |
